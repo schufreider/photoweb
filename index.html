@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jack Schufreider</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --bg-elevated: #111111;
+            --text: #e8e4df;
+            --text-dim: #8a8580;
+            --accent: #c4392f;
+            --serif: 'EB Garamond', Georgia, serif;
+            --sans: 'Instrument Sans', system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0) 100%);
+            pointer-events: none;
+        }
+
+        nav * {
+            pointer-events: auto;
+        }
+
+        nav .name {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav .links a {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav .links a:hover {
+            color: var(--text);
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 4rem 2.5rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(196, 57, 47, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(60, 40, 120, 0.04) 0%, transparent 50%);
+        }
+
+        .hero-title {
+            font-family: var(--serif);
+            font-size: clamp(3.5rem, 10vw, 9rem);
+            font-weight: 400;
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title .last-name {
+            display: block;
+            font-style: italic;
+            color: var(--text-dim);
+        }
+
+        .hero-sub {
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            writing-mode: vertical-rl;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            animation: drift 2s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        /* SECTION HEADINGS */
+        .section-header {
+            padding: 6rem 2.5rem 2rem;
+            display: flex;
+            align-items: baseline;
+            gap: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .section-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--text-dim), transparent);
+            opacity: 0.3;
+        }
+
+        .section-header .count {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* MASONRY GRID */
+        .gallery {
+            padding: 1rem 2.5rem 4rem;
+            columns: 3;
+            column-gap: 1rem;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            filter: grayscale(0.05);
+            transition: transform 0.6s cubic-bezier(0.25, 0, 0.25, 1), filter 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.03);
+            filter: grayscale(0);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,10,0.3) 0%, transparent 40%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* FEATURED - full bleed single image */
+        .featured {
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .featured img {
+            width: 100%;
+            max-height: 85vh;
+            object-fit: cover;
+            display: block;
+        }
+
+        .featured .caption {
+            position: absolute;
+            bottom: 5rem;
+            right: 2.5rem;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-dim);
+        }
+
+        /* DIPTYCH */
+        .diptych {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem 2.5rem;
+        }
+
+        .diptych img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 8rem 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.1;
+        }
+
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--text-dim);
+        }
+
+        .about-links {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .about-links a {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text);
+            text-decoration: none;
+            padding-bottom: 2px;
+            border-bottom: 1px solid var(--accent);
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .about-links a:hover {
+            color: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 3rem 2.5rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer .left {
+            font-family: var(--serif);
+            font-size: 0.95rem;
+            color: var(--text-dim);
+        }
+
+        footer .right {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 0.05em;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(5, 5, 5, 0.96);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            backdrop-filter: blur(20px);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            animation: lbFade 0.3s ease;
+        }
+
+        .lightbox .close-btn {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: var(--sans);
+            transition: color 0.3s;
+        }
+
+        .lightbox .close-btn:hover {
+            color: var(--text);
+        }
+
+        .lightbox .lb-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--text-dim);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 1rem;
+            transition: color 0.3s;
+        }
+
+        .lightbox .lb-nav:hover {
+            color: var(--text);
+        }
+
+        .lightbox .lb-prev { left: 1rem; }
+        .lightbox .lb-next { right: 1rem; }
+
+        @keyframes lbFade {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* REVEAL ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .gallery {
+                columns: 2;
+                padding: 1rem 1.25rem 3rem;
+            }
+            .about {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 5rem 1.25rem;
+            }
+            nav { padding: 1.25rem; }
+            .hero { padding: 3rem 1.25rem; }
+            .section-header { padding: 4rem 1.25rem 1.5rem; }
+            .diptych { padding: 1rem 1.25rem; }
+            footer { padding: 2rem 1.25rem; flex-direction: column; gap: 1rem; }
+        }
+
+        @media (max-width: 550px) {
+            .gallery {
+                columns: 1;
+            }
+            .diptych {
+                grid-template-columns: 1fr;
+            }
+            nav .links { gap: 1rem; }
+            nav .links a { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="name">Jack Schufreider</a>
+        <div class="links">
+            <a href="#work">Work</a>
+            <a href="#phase-shift">Phase Shift</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1 class="hero-title">
+            Jack
+            <span class="last-name">Schufreider</span>
+        </h1>
+        <p class="hero-sub">Photographer &ensp;/&ensp; Musician &ensp;/&ensp; Austin, TX</p>
+        <span class="hero-scroll">Scroll</span>
+    </section>
+
+    <!-- FEATURED IMAGE -->
+    <div class="featured reveal">
+        <img src="images/dscf5363-4-3.jpg" alt="Distorted portrait">
+    </div>
+
+    <!-- PHASE SHIFT - Experimental Work -->
+    <div id="phase-shift">
+        <div class="section-header reveal">
+            <h2>Phase Shift</h2>
+            <span class="line"></span>
+            <span class="count">Experimental</span>
+        </div>
+
+        <!-- Diptych: same photo, straight vs inverted -->
+        <div class="diptych reveal">
+            <div class="gallery-item"><img src="images/p1010376.jpg" alt="Skater — original"></div>
+            <div class="gallery-item"><img src="images/p1010376-2.jpg" alt="Skater — inverted"></div>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item reveal"><img src="images/p1010079-7.jpg" alt="Alley figure"></div>
+            <div class="gallery-item reveal"><img src="images/p1010284-3.jpg" alt="Graffiti wall"></div>
+            <div class="gallery-item reveal"><img src="images/p1010376-4.jpg" alt="Warm skater"></div>
+            <div class="gallery-item reveal"><img src="images/p1010268-3.jpg" alt="Watercolor face"></div>
+            <div class="gallery-item reveal"><img src="images/p1010376-3.jpg" alt="Color skater"></div>
+            <div class="gallery-item reveal"><img src="images/p1010322.jpg" alt="Skateboard legs"></div>
+            <div class="gallery-item reveal"><img src="images/p1010087-3.jpg" alt="Blue skater"></div>
+            <div class="gallery-item reveal"><img src="images/p1011148-2.jpg" alt="Thermal portrait"></div>
+            <div class="gallery-item reveal"><img src="images/dscf5438.jpg" alt="Neon figure"></div>
+            <div class="gallery-item reveal"><img src="images/p1010268-2.jpg" alt="Watercolor full"></div>
+            <div class="gallery-item reveal"><img src="images/p1010268.jpg" alt="Psychedelic portrait"></div>
+            <div class="gallery-item reveal"><img src="images/p1010352.jpg" alt="Skateboard detail"></div>
+            <div class="gallery-item reveal"><img src="images/p1011206-3.jpg" alt="Basketball figure"></div>
+        </div>
+    </div>
+
+    <!-- STRAIGHT PHOTOGRAPHY -->
+    <div id="work">
+        <div class="section-header reveal">
+            <h2>Photographs</h2>
+            <span class="line"></span>
+            <span class="count">Straight</span>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item reveal"><img src="images/p7102797.jpg" alt="Red sweater portrait"></div>
+            <div class="gallery-item reveal"><img src="images/pa160251.jpg" alt="Clasped hands"></div>
+            <div class="gallery-item reveal"><img src="images/p1010284.jpg" alt="Back portrait"></div>
+            <div class="gallery-item reveal"><img src="images/p1012952.jpg" alt="Guitarist"></div>
+            <div class="gallery-item reveal"><img src="images/dscf5468-3.jpg" alt="Night portrait"></div>
+            <div class="gallery-item reveal"><img src="images/p1010277.jpg" alt="Show portrait"></div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="about reveal">
+        <div>
+            <h2>About</h2>
+        </div>
+        <div class="about-text">
+            <p>
+                Jack Schufreider is a photographer and musician based in Austin, TX. His work explores the energy people carry in their bodies — captured through documentary street photography and reimagined through digital processing that makes the invisible visible.
+            </p>
+            <p>
+                Trained as a jazz guitarist, his visual practice is shaped by the same instinct toward improvisation and transformation. The experimental series <em>Phase Shift</em> treats the photograph as raw material, the way a producer treats a recorded signal — something to be bent, colored, and pushed until it reveals what was always underneath.
+            </p>
+            <p>
+                Currently studying at the University of Texas at Austin.
+            </p>
+            <div class="about-links">
+                <a href="https://www.instagram.com/jack.schufreider/" target="_blank">Instagram</a>
+                <a href="https://soundcloud.com/jack-schufreider" target="_blank">SoundCloud</a>
+                <a href="mailto:Jackschufreider324@gmail.com">Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="left">&copy; 2026 Jack Schufreider</div>
+        <div class="right">All rights reserved</div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="close-btn">&times;</button>
+        <button class="lb-nav lb-prev">&#8592;</button>
+        <button class="lb-nav lb-next">&#8594;</button>
+        <img src="" alt="Full view">
+    </div>
+
+    <script>
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = lightbox.querySelector('img');
+        const items = document.querySelectorAll('.gallery-item, .featured');
+        let currentIndex = 0;
+        const allImages = [];
+
+        items.forEach((item, i) => {
+            const img = item.querySelector('img');
+            if (img) {
+                allImages.push(img.src);
+                item.addEventListener('click', () => {
+                    currentIndex = i;
+                    lbImg.src = img.src;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+        });
+
+        lightbox.querySelector('.close-btn').addEventListener('click', closeLb);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLb();
+        });
+
+        function closeLb() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        lightbox.querySelector('.lb-prev').addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex - 1 + allImages.length) % allImages.length;
+            lbImg.src = allImages[currentIndex];
+        });
+
+        lightbox.querySelector('.lb-next').addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex + 1) % allImages.length;
+            lbImg.src = allImages[currentIndex];
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLb();
+            if (e.key === 'ArrowLeft') {
+                currentIndex = (currentIndex - 1 + allImages.length) % allImages.length;
+                lbImg.src = allImages[currentIndex];
+            }
+            if (e.key === 'ArrowRight') {
+                currentIndex = (currentIndex + 1) % allImages.length;
+                lbImg.src = allImages[currentIndex];
+            }
+        });
+
+        // Smooth nav background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10,10,10,0.95)';
+            } else {
+                nav.style.background = 'linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0) 100%)';
+            }
+        });
+    </script>
+</body>
+</html>
