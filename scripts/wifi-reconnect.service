@@ -1,0 +1,13 @@
+[Unit]
+Description=WiFi auto-reconnect daemon
+After=network.target NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/wifi-reconnect.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
